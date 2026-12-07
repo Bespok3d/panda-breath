@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Docs: a new **Stock firmware: what to watch for** section. It explains that the stock Panda
+  Breath firmware keeps heating if Klipper dies or the network drops, and what to do about it.
+
 ## 0.2.0
 
 - New: `M141` and `M191` set the chamber temperature from your slicer's start G-code. `M191` waits

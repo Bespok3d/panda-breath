@@ -81,10 +81,39 @@ link_timeout: 30
 The shortest allowed values are 5 for `hang_timeout` and 25 for `link_timeout`. Shorter would
 raise false alarms while the plugin is still reconnecting.
 
-When the Panda Breath is powered from the printer, a printer power cut switches it off too.
+## Stock firmware: what to watch for
 
-What the plugin cannot cover: if Klipper is killed hard (for example by the out of memory killer),
-the watchdog dies with it. Then the Panda Breath keeps the last setting it had.
+**The stock Panda Breath firmware has no deadman switch in the mode this plugin uses.** Once it is
+told to heat, it keeps heating until it is told to stop. It never checks whether Klipper is still
+there. The plugin's watchdog is the one that sends "off", and it cannot do that when:
+
+- Klipper is killed hard (for example by the out of memory killer). The watchdog dies with it.
+- The network between the printer and the Panda Breath drops. The "off" never arrives.
+- The printer loses power, but the Panda Breath has its own power supply.
+
+Then the Panda Breath holds the chamber at the last target, for hours, until someone turns it off.
+
+What the stock firmware still does on its own:
+
+| Protection | What it does |
+| --- | --- |
+| Chamber thermostat | Stops heating at the target, 60 C at most. |
+| Heating element cutoff | Cuts the heater while the element is above 104 C. |
+| Broken sensor | Turns the Panda Breath off. It stays off until you turn it on again. |
+| Firmware freeze | The Panda Breath restarts itself. |
+
+So it does not overheat, but it can stay hot with nobody watching.
+
+What to do:
+
+- **Power the Panda Breath from the printer** if you can. Then a printer power cut switches it off
+  too.
+- **After a Klipper crash or a lost link, check the Panda Breath.** If it is still heating, turn it
+  off with its own button or its web page.
+- **Do not leave a hot chamber unattended** when Klipper or your network is unstable.
+- **Set the chamber only as hot as the filament needs.** That is the most it can reach if the "off"
+  is lost.
+- **Filament drying stops by itself** when its timer ends, even with no link.
 
 ## Status
 
