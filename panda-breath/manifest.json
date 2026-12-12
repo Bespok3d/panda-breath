@@ -46,7 +46,7 @@
       "label": "Panda Breath host",
       "type": "text",
       "default": "PandaBreath.local",
-      "hint": "Hostname or IP of the Panda Breath. If .local does not resolve, use the IP.",
+      "hint": "Hostname or IP address of the Panda Breath. The printer tries it as you type. If it says nothing answered the printer, type the Panda Breath's IP address instead.",
       "userEditable": true
     },
     {

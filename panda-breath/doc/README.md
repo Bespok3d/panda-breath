@@ -8,7 +8,10 @@ Mainsail (or your slicer) like any other heater.
 
 - A Panda Breath device on your network (running stock OEM firmware). This plugin does not supply or
   flash the hardware; it teaches Klipper how to talk to a device you already have.
-- Set **Panda Breath host** to its hostname or IP. If `.local` resolution fails, use the IP.
+- Set **Panda Breath host** to its hostname or IP address. The app asks the printer to reach it as
+  you type and says what happened under the field. The Snapmaker U1 cannot find `.local` names, so
+  the default `PandaBreath.local` shows "Nothing answered the printer" there: type the Panda
+  Breath's IP address instead.
 
 ## Slicer start G-code
 

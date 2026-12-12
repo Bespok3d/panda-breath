@@ -2,6 +2,8 @@
 
 ## 0.2.1
 
+- The **Panda Breath host** setting now says to type the Panda Breath's IP address when the printer
+  cannot reach the name. The Snapmaker U1 cannot find `PandaBreath.local`, so there the IP is needed.
 - Docs: a new **Stock firmware: what to watch for** section. It explains that the stock Panda
   Breath firmware keeps heating if Klipper dies or the network drops, and what to do about it.
 
